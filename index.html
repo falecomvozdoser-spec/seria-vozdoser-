@@ -807,16 +807,54 @@ function showTab(id){
   document.querySelectorAll(".nav-btn")[NAV_MAP[id]].classList.add("active");
 }
 function showCrono(id,group,btn){
-  const groups={f1:["f1t19","f1t20"],f2:["f2t18","f2t19"],f3:["f3t19","f3t17","f3t18"]};
+  const groups={f1:["f1t19","f1t20"],f2:["f2t18","f2t19","f2t20"],f3:["f3t19","f3t17","f3t18"]};
   (groups[group]||[]).forEach(s=>{const el=document.getElementById(s);if(el)el.classList.remove("on");});
   const el=document.getElementById(id);if(el)el.classList.add("on");
   btn.closest(".fase-tabs").querySelectorAll(".fase-tab").forEach(b=>b.classList.remove("on"));
   btn.classList.add("on");
 }
+const T20_F2=[
+  {d:"02/09/27",a:"Primeira aula Fase 2 (aferindo termos)",t:"esp"},
+  {d:"03/09/27–09/09/27",a:"Semana de madrinhagem",t:"mad"},
+  {d:"09/09/27",a:"Os substitutos de Deus – 1",t:""},
+  {d:"16/09/27",a:"Os substitutos de Deus – 2",t:""},
+  {d:"23/09/27",a:"Os substitutos de Deus – 3",t:""},
+  {d:"24/09/27–30/09/27",a:"Semana de madrinhagem",t:"mad"},
+  {d:"30/09/27",a:"O opressor da Paz (controle)",t:""},
+  {d:"07/10/27",a:"O desenvolvimento da confiança",t:""},
+  {d:"14/10/27",a:"Renunciando à insuficiência",t:""},
+  {d:"15/10/27–21/10/27",a:"Semana de madrinhagem",t:"mad"},
+  {d:"21/10/27",a:"Teoricamente não acontece nada",t:""},
+  {d:"28/10/27",a:"O anticristo (rejeição)",t:""},
+  {d:"04/11/27",a:"O que eu preciso fazer?",t:""},
+  {d:"05/11/27–11/11/27",a:"Semana de madrinhagem",t:"mad"},
+  {d:"11/11/27",a:"Aprendendo a ouvir a intuição",t:""},
+  {d:"18/11/27",a:"Imaginação bloqueando a intuição",t:""},
+  {d:"25/11/27",a:"Intuição: o acesso à verdade",t:""},
+  {d:"26/11/27–02/12/27",a:"Semana de madrinhagem",t:"mad"},
+  {d:"02/12/27",a:"Abandonando um jeito de pensar (artista)",t:""},
+  {d:"09/12/27",a:"Relacionamento",t:""},
+  {d:"16/12/27",a:"Aulão com todas as turmas (data a confirmar: 15, 16 ou 17/12)",t:"esp"},
+  {d:"20/12/27–16/01/28",a:"Férias",t:"ferias"},
+  {d:"20/01/28",a:"Parei, e agora?",t:""},
+  {d:"21/01/28–27/01/28",a:"Semana de madrinhagem",t:"mad"},
+  {d:"27/01/28",a:"Aprendendo a cuidar do mundo",t:""},
+  {d:"03/02/28",a:"A saída",t:""},
+  {d:"10/02/28",a:"Daqui até a transcendência",t:""},
+  {d:"11/02/28–17/02/28",a:"Semana de madrinhagem",t:"mad"},
+  {d:"17/02/28",a:"Renovação de Votos — Fase 2",t:"esp"},
+  {d:"24/02/28",a:"Treinamento de Padrinhos 1",t:""},
+  {d:"26/02/28–01/03/28",a:"Carnaval",t:"ferias"},
+  {d:"02/03/28",a:"Treinamento de Padrinhos 2",t:""},
+  {d:"03/03/28–09/03/28",a:"Semana de madrinhagem",t:"mad"},
+  {d:"09/03/28",a:"Treinamento de Padrinhos 3",t:""},
+  {d:"14/03/28",a:"Chegada da Turma 20 na aula de padrinhos<br>Mudança de aula para terça-feira",t:"esp"},
+];
 // Áreas restritas: a senha é conferida no servidor (/api/area), que só então envia o conteúdo.
 function renderCronos(){
   renderCrono(T18_F2,document.getElementById("t18c_f2"));
   renderCrono(T19_F2,document.getElementById("t19c_f2"));
+  renderCrono(T20_F2,document.getElementById("t20c_f2"));
   renderCrono(T19,document.getElementById("t19c3"));
   renderCrono(T17,document.getElementById("t17c3"));
   renderCrono(T18_F2,document.getElementById("t18c3"));
