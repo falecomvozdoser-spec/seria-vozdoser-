@@ -70,10 +70,8 @@ const VIRA_4B = [
   { t: "10/11", d: "13/11/26" },
   { t: "12", d: "05/03/27" },
   { t: "13", d: "04/06/27" },
-  { t: "14", d: "17/09/27" },
-  { t: "15", d: "28/01/28" },
-  { t: "16", d: "31/03/28" },
-  { t: "17", d: "19/05/28" }
+  { t: "14", d: "17/09/27" }
+  // T15 em diante entram quando chegarem na Fase 4 (T15: 28/01/28, T16: 31/03/28, T17: 19/05/28)
 ];
 const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const toISO = d => { const [dd, mm, yy] = d.split("/"); return "20" + yy + "-" + mm + "-" + dd; };
