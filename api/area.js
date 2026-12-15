@@ -91,7 +91,7 @@ function quadro(titulo, texto, lista, acao, cor, fundo) {
     + '          <p style="font-size:13px;color:#6B8685;margin-bottom:4px">' + texto + '</p>\n' + linhas + '\n        </div>\n';
 }
 const quadro3B = () => quadro("🔄 Quando cada turma vira Fase 3B",
-  "A 3B acontece 6 a 7 meses depois do Treinamento de Padrinhos, sempre na semana em que outra turma chega na Fase 3.",
+  "A Fase 3B é uma marca nessa fase, em que você passa a ser considerado padrinho experiente.",
   VIRA_3B, "vira Fase 3B", "#E8643A", "#FDF0EB");
 const quadro4B = () => quadro("🧭 Quando cada turma ganha orientador",
   "Na Fase 4B a turma ganha orientador e começa o TCC.",
