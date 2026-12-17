@@ -183,6 +183,9 @@ h1,h2,.hero h2,.tile-title,.card-title,.section-header h2{font-family:'Poppins',
 .splash{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:26px;z-index:0;pointer-events:none}
 .nav{margin-top:-2px}
+/* Menu compacto: todos os botões aparecem sem precisar arrastar para o lado */
+.nav{flex-wrap:wrap;justify-content:center;overflow-x:visible;gap:5px;padding:8px 8px}
+.nav-btn{padding:7px 11px;font-size:11.5px;letter-spacing:.2px}
 /* hero da Home */
 .hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 24px;margin-bottom:16px;color:#fff;background:linear-gradient(135deg,#00A8A3,#00D0CA 70%);box-shadow:0 14px 34px rgba(0,160,155,.28)}
 .hero svg{position:absolute;right:-30px;top:-30px;width:260px;height:260px;opacity:.9;pointer-events:none}
@@ -243,6 +246,8 @@ h1,h2,.hero h2,.tile-title,.card-title,.section-header h2{font-family:'Poppins',
 .action-btn.prof-app,.action-btn.prof-trilha{flex:1 1 100%;min-width:100%}
 .action-btn.prof-trilha{background:#fff;color:#1A3A6B;border:2px solid #1A3A6B;box-shadow:0 2px 8px rgba(26,58,107,.12)}
 .action-btn.prof-trilha .btn-icon{background:#EEF3FB}
+.prof-coord{flex:1 1 100%;width:100%;margin-top:10px;background:#1A3A6B;color:#fff;border:none;cursor:pointer;font:inherit;font-weight:700}
+#coordbox .lock-screen{margin-top:12px}
 .action-btn.prof-trilha:hover{background:#EEF3FB;transform:translateY(-1px)}
 .action-btn.prof-app{padding:20px 18px}.prof-app-txt{font-size:19px;font-weight:800;letter-spacing:.8px}
 .action-btn.sala-btn{flex:1 1 100%;min-width:100%;padding:18px 18px 18px 14px}
@@ -871,6 +876,7 @@ async function abrirArea(n,pw){
     const content=document.getElementById("content"+n);
     content.innerHTML=j.html;
     renderCronos();
+    if(n===7){let s8=null;try{s8=localStorage.getItem("seria_pw8");}catch(e){}if(s8){abrirArea(8,s8).then(r=>{if(r==="ok"){const b=document.querySelector("#coordbox .prof-coord");if(b)b.style.display="none";}else if(r==="senha"){try{localStorage.removeItem("seria_pw8");}catch(e){}}});}}
     document.getElementById("lock"+n).style.display="none";
     content.classList.add("unlocked");
     return "ok";
