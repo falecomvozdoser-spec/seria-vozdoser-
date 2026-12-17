@@ -183,6 +183,9 @@ h1,h2,.hero h2,.tile-title,.card-title,.section-header h2{font-family:'Poppins',
 .splash{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:26px;z-index:0;pointer-events:none}
 .nav{margin-top:-2px}
+/* Menu compacto: todos os botões aparecem sem precisar arrastar para o lado */
+.nav{flex-wrap:wrap;justify-content:center;overflow-x:visible;gap:5px;padding:8px 8px}
+.nav-btn{padding:7px 11px;font-size:11.5px;letter-spacing:.2px}
 /* hero da Home */
 .hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 24px;margin-bottom:16px;color:#fff;background:linear-gradient(135deg,#00A8A3,#00D0CA 70%);box-shadow:0 14px 34px rgba(0,160,155,.28)}
 .hero svg{position:absolute;right:-30px;top:-30px;width:260px;height:260px;opacity:.9;pointer-events:none}
