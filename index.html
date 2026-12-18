@@ -243,6 +243,14 @@ h1,h2,.hero h2,.tile-title,.card-title,.section-header h2{font-family:'Poppins',
 .prof-list li{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;color:rgba(255,255,255,.92);font-size:13.5px;line-height:1.5}
 .prof-list li>span{font-size:18px;line-height:1.3}
 .prof-list strong{color:#fff}
+.tcc-box{margin-top:10px}
+.action-btn.prof-tcc{width:100%;background:#fff;color:#1A3A6B;border:2px solid #1A3A6B;cursor:pointer;box-shadow:0 2px 8px rgba(26,58,107,.12)}
+.action-btn.prof-tcc .btn-icon{background:#EEF3FB}
+.tcc-list{flex-direction:column;gap:8px;margin-top:8px}
+.tcc-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#F4F8FD;border:1px solid #D6E2F2;border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit;color:#1A3A6B}
+.tcc-item:hover{background:#EEF3FB}.tcc-item>span{font-size:20px}
+.tcc-item strong{display:block;font-size:14px}.tcc-item small{display:block;font-size:12px;color:#5A6F8E}
+.tcc-item.loading{opacity:.6;pointer-events:none}
 .action-btn.prof-app,.action-btn.prof-trilha{flex:1 1 100%;min-width:100%}
 .action-btn.prof-trilha{background:#fff;color:#1A3A6B;border:2px solid #1A3A6B;box-shadow:0 2px 8px rgba(26,58,107,.12)}
 .action-btn.prof-trilha .btn-icon{background:#EEF3FB}
@@ -876,11 +884,27 @@ async function abrirArea(n,pw){
     const content=document.getElementById("content"+n);
     content.innerHTML=j.html;
     renderCronos();
-    if(n===7){let s8=null;try{s8=localStorage.getItem("seria_pw8");}catch(e){}if(s8){abrirArea(8,s8).then(r=>{if(r==="ok"){const b=document.querySelector("#coordbox .prof-coord");if(b)b.style.display="none";}else if(r==="senha"){try{localStorage.removeItem("seria_pw8");}catch(e){}}});}}
+    if(n===7){window.__pw7=pw;let s8=null;try{s8=localStorage.getItem("seria_pw8");}catch(e){}if(s8){abrirArea(8,s8).then(r=>{if(r==="ok"){const b=document.querySelector("#coordbox .prof-coord");if(b)b.style.display="none";}else if(r==="senha"){try{localStorage.removeItem("seria_pw8");}catch(e){}}});}}
     document.getElementById("lock"+n).style.display="none";
     content.classList.add("unlocked");
     return "ok";
   }catch(e){return "rede";}
+}
+async function abrirTCC(arq,btn){
+  let pw=window.__pw7;if(!pw){try{pw=localStorage.getItem("seria_pw7");}catch(e){}}
+  const w=window.open("","_blank");
+  if(btn)btn.classList.add("loading");
+  try{
+    const r=await fetch("/api/tcc",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({arquivo:arq,senha:pw||""})});
+    if(!r.ok)throw new Error(r.status);
+    const url=URL.createObjectURL(await r.blob());
+    if(w){w.location.href=url;}
+    else{const a=document.createElement("a");a.href=url;a.download="Orientacao-TCC.pdf";document.body.appendChild(a);a.click();a.remove();}
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+  }catch(e){
+    if(w)w.close();
+    alert("Não foi possível abrir o arquivo agora. Verifique sua internet e tente de novo.");
+  }finally{if(btn)btn.classList.remove("loading");}
 }
 async function check(n){
   const input=document.getElementById("pw"+n);
